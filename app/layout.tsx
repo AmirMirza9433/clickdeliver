@@ -87,10 +87,19 @@ const jsonLdOrg = {
   url: siteUrl,
   logo: `${siteUrl}/logo.png`,
   description: APP_CONFIG.description,
+  founder: {
+    '@type': 'Person',
+    name: APP_CONFIG.owner.name,
+    email: APP_CONFIG.owner.email,
+    telephone: APP_CONFIG.owner.phone,
+    sameAs: [APP_CONFIG.owner.facebook],
+  },
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'Iqbal Market, Near Itwar Bazar',
     addressLocality: 'Alipur Chattha',
     addressRegion: 'Punjab',
+    postalCode: '52082',
     addressCountry: 'PK',
   },
   contactPoint: {

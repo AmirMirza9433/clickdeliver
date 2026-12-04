@@ -32,13 +32,14 @@ export function Navbar() {
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(`#${entry.target.id}`);
+          if (entry.isIntersecting) setActiveSection(`/#${entry.target.id}`);
         }),
       { rootMargin: "-100px 0px -60% 0px" },
     );
-    
+
     NAV_ITEMS.forEach((item) => {
-      const section = document.querySelector(item.href);
+      const id = item.href.split("#")[1];
+      const section = id ? document.getElementById(id) : null;
       if (section) observer.observe(section);
     });
     
@@ -97,7 +98,8 @@ export function Navbar() {
 
   const closeForLink = (href: string) => {
     setMobileOpen(false);
-    const destination = document.querySelector<HTMLElement>(href);
+    const id = href.split("#")[1];
+    const destination = id ? document.getElementById(id) : null;
     if (destination) {
       destination.tabIndex = -1;
       destination.focus({ preventScroll: true });
@@ -115,9 +117,9 @@ export function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 xl:gap-6">
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-3 group focus:outline-none">
+          <Link href="/" className="flex items-center gap-3 group focus:outline-none shrink-0">
             <div className="relative w-11 h-11 rounded-xl overflow-hidden bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 p-1 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:border-blue-500/50 shadow-md">
               <Image
                 src="/logo.png"
@@ -128,7 +130,7 @@ export function Navbar() {
                 priority
               />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col whitespace-nowrap">
               <span className="font-heading font-extrabold text-xl text-slate-900 dark:text-white tracking-tight flex items-center gap-1">
                 Click<span className="text-blue-500">Deliver</span>
               </span>
@@ -141,7 +143,7 @@ export function Navbar() {
           {/* Desktop Navigation Links */}
           <nav
             onMouseLeave={() => setHoveredLink(null)}
-            className="hidden lg:flex items-center gap-1.5 p-1.5 rounded-full bg-white/90 dark:bg-[#111827]/90 border border-slate-200 dark:border-white/10 backdrop-blur-md shadow-sm"
+            className="hidden xl:flex items-center gap-0.5 2xl:gap-1 p-1.5 rounded-full bg-white/90 dark:bg-[#111827]/90 border border-slate-200 dark:border-white/10 backdrop-blur-md shadow-sm"
           >
             {NAV_ITEMS.map((link) => {
               const isActive = activeSection === link.href;
@@ -152,7 +154,7 @@ export function Navbar() {
                   key={link.label}
                   href={link.href}
                   onMouseEnter={() => setHoveredLink(link.href)}
-                  className={`relative px-4 py-2 rounded-full text-[15px] font-heading transition-colors duration-200 ${
+                  className={`relative px-2.5 2xl:px-3.5 py-1.5 rounded-full text-[13px] 2xl:text-[14px] whitespace-nowrap font-heading transition-colors duration-200 ${
                     isActive
                       ? 'text-white font-semibold'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-medium'
@@ -181,22 +183,22 @@ export function Navbar() {
           </nav>
 
           {/* Action CTAs & Theme Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <ThemeToggle />
 
             {/* Desktop Download CTA */}
             <div className="hidden sm:block">
               <Magnetic strength={0.25}>
-                <a
-                  href="#download"
+                <Link
+                  href="/#download"
                   className="group relative inline-flex overflow-hidden rounded-xl p-[3px] shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-cyan-500/35 transition-all duration-300"
                 >
                   <span className="absolute inset-[-1000%] animate-[spin_20s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#e11d48,#a855f7,#3b82f6,#10b981,#e11d48)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="relative inline-flex items-center gap-2 px-4 py-2 w-full h-full rounded-[9px] text-sm font-heading font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 transition-all duration-300">
+                  <span className="relative inline-flex items-center gap-2 px-4 py-2 w-full h-full rounded-[9px] text-sm font-heading font-semibold text-white bg-gradient-to-r from-blue-600 to-cyan-500 transition-all duration-300 whitespace-nowrap">
                     <span>Download App</span>
-                    <ArrowUpRight className="w-4 h-4" />
+                    <ArrowUpRight className="w-4 h-4 flex-shrink-0" />
                   </span>
-                </a>
+                </Link>
               </Magnetic>
             </div>
 
@@ -206,7 +208,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white transition-colors focus:outline-none"
+              className="xl:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white transition-colors focus:outline-none"
               aria-label="Toggle navigation menu"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -224,7 +226,7 @@ export function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.32, ease: MOTION_EASE }}
-              className="lg:hidden border-b border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#060911]/95 backdrop-blur-2xl overflow-hidden"
+              className="xl:hidden border-b border-slate-200 dark:border-white/10 bg-white/95 dark:bg-[#060911]/95 backdrop-blur-2xl overflow-hidden"
             >
               <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-2">
                 {NAV_ITEMS.map((link, idx) => (
@@ -255,9 +257,9 @@ export function Navbar() {
                   transition={{ delay: 0.05 + NAV_ITEMS.length * 0.04, duration: 0.4 }}
                   className="pt-4 flex flex-col gap-3"
                 >
-                  <a
-                    href="#download"
-                    onClick={() => closeForLink('#download')}
+                  <Link
+                    href="/#download"
+                    onClick={() => closeForLink('/#download')}
                     className="group relative flex overflow-hidden w-full rounded-xl p-[3px] shadow-lg shadow-blue-500/25 transition-all duration-300"
                   >
                     <span className="absolute inset-[-1000%] animate-[spin_20s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#e11d48,#a855f7,#3b82f6,#10b981,#e11d48)] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -265,7 +267,7 @@ export function Navbar() {
                       <span>Download Free App</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
-                  </a>
+                  </Link>
                 </motion.div>
               </div>
             </motion.div>

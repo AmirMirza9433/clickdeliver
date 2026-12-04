@@ -108,16 +108,36 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Col 4: Services */}
+          {/* Col 4: Services & Legal */}
           <div>
             <h4 className="font-heading font-bold text-slate-900 dark:text-white text-sm mb-4">Services</h4>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-body">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-body mb-6">
               <li>Grocery Doorstep Delivery</li>
               <li>Emergency Medicines</li>
               <li>Custom Shop Orders</li>
               <li>Quick Bike Ride Booking</li>
               <li>Rider / Captain Onboarding</li>
               <li>Merchant Shop Registration</li>
+            </ul>
+
+            <h4 className="font-heading font-bold text-slate-900 dark:text-white text-sm mb-3">Legal</h4>
+            <ul className="space-y-2 text-xs sm:text-sm font-body">
+              <li>
+                <Link
+                  href={APP_CONFIG.legal.privacyUrl}
+                  className="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-white transition-colors"
+                >
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={APP_CONFIG.legal.termsUrl}
+                  className="text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-white transition-colors"
+                >
+                  Terms of Service
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -127,10 +147,10 @@ export function Footer() {
             <div className="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-body mb-6">
               <a
                 href={`mailto:${APP_CONFIG.email}`}
-                className="flex items-center gap-2 text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-white transition-colors break-all"
+                className="flex items-center gap-2 text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-white transition-colors"
               >
                 <Mail className="w-4 h-4 text-blue-500 dark:text-blue-400 flex-shrink-0" />
-                <span>{APP_CONFIG.email}</span>
+                <span className="break-words min-w-0">{APP_CONFIG.email}</span>
               </a>
               <a
                 href={`tel:${APP_CONFIG.phone}`}
@@ -139,10 +159,15 @@ export function Footer() {
                 <Phone className="w-4 h-4 text-emerald-500 dark:text-emerald-400 flex-shrink-0" />
                 <span>{APP_CONFIG.phoneDisplay}</span>
               </a>
-              <div className="flex items-start gap-2 text-slate-600 dark:text-slate-400">
+              <a
+                href={APP_CONFIG.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2 text-slate-600 hover:text-blue-600 dark:text-slate-400 dark:hover:text-white transition-colors"
+              >
                 <MapPin className="w-4 h-4 text-rose-500 dark:text-rose-400 flex-shrink-0 mt-0.5" />
-                <span>{APP_CONFIG.location}</span>
-              </div>
+                <span>{APP_CONFIG.address}</span>
+              </a>
             </div>
 
             {/* App Badges */}
@@ -184,12 +209,28 @@ export function Footer() {
         {/* Bottom copyright bar */}
         <div className="pt-8 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 font-body">
           <p>
-            &copy; {new Date().getFullYear()} {APP_CONFIG.name}. All rights reserved.
+            &copy; {new Date().getFullYear()} {APP_CONFIG.name} &mdash; Owned by {APP_CONFIG.owner.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
-            <span>Made with</span>
-            <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500 inline mx-0.5" />
-            <span>for Alipur Chattha, Pakistan</span>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href={APP_CONFIG.legal.privacyUrl}
+              className="hover:text-blue-600 dark:hover:text-white transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-slate-300 dark:text-white/20">•</span>
+            <Link
+              href={APP_CONFIG.legal.termsUrl}
+              className="hover:text-blue-600 dark:hover:text-white transition-colors"
+            >
+              Terms of Service
+            </Link>
+            <span className="text-slate-300 dark:text-white/20 hidden sm:inline">•</span>
+            <div className="flex items-center gap-1 text-slate-500 dark:text-slate-400">
+              <span>Made with</span>
+              <Heart className="w-3.5 h-3.5 fill-rose-500 text-rose-500 inline mx-0.5" />
+              <span>for Alipur Chattha, Pakistan</span>
+            </div>
           </div>
         </div>
       </div>

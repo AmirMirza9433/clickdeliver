@@ -77,8 +77,9 @@ export function ContactSection() {
       icon: MapPin,
       title: 'Operating Hub',
       value: APP_CONFIG.address,
-      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(APP_CONFIG.address)}`,
-      actionLabel: 'Alipur Chattha',
+      href: APP_CONFIG.mapUrl,
+      actionLabel: 'View on Map',
+      external: true,
     },
   ];
 
@@ -123,6 +124,8 @@ export function ContactSection() {
                   <StaggerItem key={item.title} className="mb-4 last:mb-0">
                     <a
                       href={item.href}
+                      target={(item as { external?: boolean }).external ? '_blank' : undefined}
+                      rel={(item as { external?: boolean }).external ? 'noopener noreferrer' : undefined}
                       className="flex items-start gap-4 p-5 rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 backdrop-blur-xl hover:border-blue-500/40 hover:bg-slate-50 dark:hover:bg-slate-900/90 transition-all duration-300 group shadow-lg"
                     >
                       <div className="w-12 h-12 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all">

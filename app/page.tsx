@@ -9,6 +9,7 @@ import { RideSection } from "@/components/sections/RideSection";
 import { UserTypesSection } from "@/components/sections/UserTypesSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { DownloadSection } from "@/components/sections/DownloadSection";
+import { AboutSection } from "@/components/sections/AboutSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { MobileDownloadBar } from "@/components/ui/MobileDownloadBar";
@@ -59,10 +60,13 @@ export default function Home() {
         {/* 9. Download */}
         <DownloadSection />
 
-        {/* 10. FAQ */}
+        {/* 10. About & Owner Info */}
+        <AboutSection />
+
+        {/* 11. FAQ */}
         <FaqSection />
 
-        {/* 11. Contact */}
+        {/* 12. Contact */}
         <ContactSection />
       </main>
 
