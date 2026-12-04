@@ -209,7 +209,14 @@ export function Footer() {
         {/* Bottom copyright bar */}
         <div className="pt-8 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 font-body">
           <p>
-            &copy; {new Date().getFullYear()} {APP_CONFIG.name} &mdash; Owned by {APP_CONFIG.owner.name}. All rights reserved.
+            &copy; {new Date().getFullYear()} {APP_CONFIG.name} &mdash; Owned by{' '}
+            <Link
+              href="/founder"
+              className="hover:text-blue-600 dark:hover:text-white underline underline-offset-2 transition-colors"
+            >
+              {APP_CONFIG.owner.name}
+            </Link>
+            . All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link

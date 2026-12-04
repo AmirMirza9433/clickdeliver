@@ -1,6 +1,14 @@
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.URL ||
+  'https://clickdeliver.vercel.app'
+).replace(/\/$/, '');
+
 export interface OwnerInfo {
   name: string;
   role: string;
+  photo: string;
+  photoAlt: string;
   phone: string;
   phoneDisplay: string;
   email: string;
@@ -56,6 +64,8 @@ export const APP_CONFIG: AppInfo = {
   owner: {
     name: 'Amir Mirza',
     role: 'Founder & Owner',
+    photo: '/amir.png',
+    photoAlt: 'Amir Mirza, Founder & Owner of ClickDeliver in Alipur Chattha, Pakistan',
     phone: '+923029728089',
     phoneDisplay: '0302 9728089',
     email: 'amirmirza9433@gmail.com',

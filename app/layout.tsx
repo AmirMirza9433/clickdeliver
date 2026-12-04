@@ -3,12 +3,9 @@ import type { Metadata } from 'next';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { QuickContactFab } from '@/components/ui/QuickContactFab';
 import { PageLoader } from '@/components/ui/PageLoader';
-import { APP_CONFIG } from '@/data/siteConfig';
+import { APP_CONFIG, SITE_URL } from '@/data/siteConfig';
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  process.env.URL ||
-  'https://clickdeliver.app';
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   title: {
@@ -83,13 +80,18 @@ export const metadata: Metadata = {
 const jsonLdOrg = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${siteUrl}/#organization`,
   name: APP_CONFIG.name,
   url: siteUrl,
   logo: `${siteUrl}/logo.png`,
   description: APP_CONFIG.description,
   founder: {
     '@type': 'Person',
+    '@id': `${siteUrl}/founder#person`,
     name: APP_CONFIG.owner.name,
+    jobTitle: APP_CONFIG.owner.role,
+    url: `${siteUrl}/founder`,
+    image: `${siteUrl}${APP_CONFIG.owner.photo}`,
     email: APP_CONFIG.owner.email,
     telephone: APP_CONFIG.owner.phone,
     sameAs: [APP_CONFIG.owner.facebook],

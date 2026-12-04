@@ -15,6 +15,7 @@ import {
   Lock,
   CheckCircle2,
   Facebook,
+  ArrowUpRight,
 } from 'lucide-react';
 import { APP_CONFIG } from '@/data/siteConfig';
 import { TextReveal } from '@/components/animations/TextReveal';
@@ -181,12 +182,7 @@ export function AboutSection() {
                   <Stagger staggerGap={0.1} className="space-y-4">
                     {appHighlights.map((item) => {
                       const Icon = item.icon;
-                      const storeLinks = [
-    { label: 'Google Play', href: APP_CONFIG.playStoreUrl },
-    { label: 'App Store', href: APP_CONFIG.appStoreUrl },
-  ];
-
-  return (
+                      return (
                         <StaggerItem key={item.title}>
                           <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50/90 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10">
                             <div className="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
@@ -245,27 +241,42 @@ export function AboutSection() {
               <div className="h-full rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-slate-50 via-white to-blue-50/70 dark:from-slate-900/90 dark:via-slate-900/80 dark:to-slate-950/90 border border-slate-200/90 dark:border-white/10 backdrop-blur-2xl shadow-xl shadow-blue-500/5 flex flex-col justify-between">
                 <div>
                   {/* Owner Badge Header */}
-                  <div className="flex items-center gap-4 pb-6 mb-6 border-b border-slate-200/80 dark:border-white/10">
-                    <div className="w-14 h-14 rounded-2xl overflow-hidden bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-lg shadow-blue-500/10 flex-shrink-0">
-                      <Image
-                        src="/amir.png"
-                        alt={`${APP_CONFIG.owner.name} — ${APP_CONFIG.owner.role}`}
-                        width={56}
-                        height={56}
-                        className="w-full h-full object-cover"
-                      />
+                  <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200/80 dark:border-white/10">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-2xl overflow-hidden bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-lg shadow-blue-500/10 flex-shrink-0">
+                        <Image
+                          src={APP_CONFIG.owner.photo}
+                          alt={APP_CONFIG.owner.photoAlt}
+                          width={56}
+                          height={56}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div>
+                        <span className="inline-block text-[11px] font-heading font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                          Ownership &amp; Leadership
+                        </span>
+                        <h3 className="text-xl font-heading font-extrabold text-slate-900 dark:text-white">
+                          <Link
+                            href="/founder"
+                            className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                          >
+                            {APP_CONFIG.owner.name}
+                          </Link>
+                        </h3>
+                        <p className="text-xs text-slate-600 dark:text-slate-400 font-body">
+                          {APP_CONFIG.owner.role}, {APP_CONFIG.name}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <span className="inline-block text-[11px] font-heading font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                        Ownership &amp; Leadership
-                      </span>
-                      <h3 className="text-xl font-heading font-extrabold text-slate-900 dark:text-white">
-                        {APP_CONFIG.owner.name}
-                      </h3>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 font-body">
-                        {APP_CONFIG.owner.role}, {APP_CONFIG.name}
-                      </p>
-                    </div>
+
+                    <Link
+                      href="/founder"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-heading font-semibold bg-blue-600/10 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white border border-blue-500/25 transition-all duration-200"
+                    >
+                      <span>View Founder Profile</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
                   </div>
 
                   {/* Owner Info List */}
